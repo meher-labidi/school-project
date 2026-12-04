@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ school.name }}{% endblock %}
+{% block content %}
+<h1>{{ school.name }}</h1>
+<p>Address: {{ school.address }}</p>
+<p>Students: {{ school.student_count }}</p>
+
+<h2>Documents</h2>
+<ul>
+  {% for doc in school.documents.all %}
+    <li><a href="{{ doc.file.url }}">{{ doc.file.name }}</a> ({{ doc.uploaded_at }})</li>
+  {% empty %}
+    <li>No documents.</li>
+  {% endfor %}
+</ul>
+
+{% if user.is_school_admin %}
+  <a href="{% url 'school-update' school.pk %}">Edit</a>
+  <a href="{% url 'school-delete' school.pk %}">Delete</a>
+{% endif %}
+<p><a href="{% url 'school-list' %}">Back to list</a></p>
+{% endblock %}

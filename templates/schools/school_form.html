@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}School form{% endblock %}
+{% block content %}
+<h1>{% if object %}Edit school{% else %}Add a school{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+  <a href="{% url 'school-list' %}">Cancel</a>
+</form>
+{% endblock %}
