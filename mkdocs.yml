@@ -1,0 +1,6 @@
+site_name: School Management API
+nav:
+  - Overview: index.md
+  - Installation: installation.md
+  - Features: features.md
+  - Requirements: requirements.md
