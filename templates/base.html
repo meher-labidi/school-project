@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <title>{% block title %}School Management{% endblock %}</title>
+  <style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; }
+  nav { display: flex; gap: 1rem; align-items: center; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #f3f3f3; }
+  button { cursor: pointer; }
+</style>
 </head>
+
 <body>
   <nav>
     <a href="{% url 'school-list' %}">Schools</a>

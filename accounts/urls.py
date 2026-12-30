@@ -6,7 +6,7 @@ from . import views, api_views
 urlpatterns = [
     # Web pages
     path("login/", auth_views.LoginView.as_view(), name="login"),
-    path("logout/", auth_views.LogoutView.as_view(), name="logout"),  # POST only in Django 5
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"), 
     path("signup/", views.SignUpView.as_view(), name="signup"),
     # API
     path("api/auth/register/", api_views.RegisterView.as_view(), name="api-register"),

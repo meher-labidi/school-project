@@ -16,3 +16,5 @@ class SchoolDocument(models.Model):
     school = models.ForeignKey(School, related_name="documents", on_delete=models.CASCADE)
     file = models.FileField(upload_to="school_documents/")
     uploaded_at = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return f"{self.school.name} - {self.file.name}"
